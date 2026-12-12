@@ -1,5 +1,6 @@
 import streamlit as st
-st.title("BMI CALCULATOR")
+
+st.title("💪 BMI Calculator")
 st.write("Find out your Body Mass Index in seconds.")
 name = st.text_input("Your name")
 col1, col2 = st.columns(2)
@@ -7,6 +8,8 @@ height_cm = col1.number_input("Height (cm)", min_value=100, max_value=250, value
 weight_kg = col2.number_input("Weight (kg)", min_value=20, max_value=200, value=65)
 if st.button("Calculate my BMI"):
     bmi = weight_kg / (height_cm / 100) ** 2
+    st.write(f"{name}, your BMI is {bmi:.1f}")
+    
     if bmi < 18.5:
         category, tip = "Underweight", "Add healthy calories: nuts, milk, eggs."
         st.warning(f"{name}, your BMI is {bmi:.1f}: {category}")
@@ -24,3 +27,6 @@ if st.button("Calculate my BMI"):
     m1.metric("BMI", f"{bmi:.1f}")
     m2.metric("Category", category)
     st.info(f"💡 Tip: {tip}")
+    # Restore deleted session2 and project-streamlit folders
+git restore --worktree session2 project-streamlit
+        
